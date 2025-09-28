@@ -46,13 +46,27 @@ venv.bak/
 *.swo
 *~
 
-# Data files (si se regeneran)
-data/*.csv.bak
-*.backup
+# =================================
+# ARCHIVOS GRANDES EXCLUIDOS DE GITHUB
+# =================================
 
-# Logs
+# Base de datos AdventureWorks (200MB+)
+*.bak
+*.mdf
+*.ldf
+
+# Archivos de datos grandes
+data/*.csv
+*.pbix
+*.pbit
+
+# Backups y logs
+*.backup
 *.log
 logs/
+*.zip
+*.rar
+*.7z
 
 # OS generated files
 .DS_Store?
@@ -63,11 +77,22 @@ ehthumbs.db
 desktop.ini
 
 # Project specific
-*.pbix.bak
-*.pbit
 temp/
 tmp/
-
-# Output files (si no son necesarios)
 *.xlsx
 *.pdf
+*.doc
+*.docx
+
+# =================================
+# ARCHIVOS PERMITIDOS EN GITHUB
+# =================================
+
+# Scripts de Python (necesarios)
+scripts/
+docs/
+config/
+dashboard/*.html
+README.md
+QUICK_START.md
+.gitignore
