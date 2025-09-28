@@ -1,0 +1,92 @@
+
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <title>Dashboard AdventureWorks</title>
+        <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+        <style>
+            body { font-family: Arial, sans-serif; margin: 0; padding: 20px; background: #f0f2f5; }
+            .header { background: #0078d4; color: white; padding: 20px; text-align: center; border-radius: 8px; margin-bottom: 20px; }
+            .kpi-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 30px; }
+            .kpi-card { background: white; padding: 20px; border-radius: 8px; text-align: center; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+            .kpi-value { font-size: 2em; font-weight: bold; color: #0078d4; }
+            .kpi-label { color: #666; font-size: 0.9em; text-transform: uppercase; }
+            .charts { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+            .chart { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+            @media (max-width: 768px) { .charts { grid-template-columns: 1fr; } }
+        </style>
+    </head>
+    <body>
+        <div class="header">
+            <h1>Dashboard de Ventas AdventureWorks</h1>
+            <p>Análisis profesional con datos sintéticos</p>
+        </div>
+
+        <div class="kpi-container">
+            <div class="kpi-card">
+                <div class="kpi-value">$383,331,242.18</div>
+                <div class="kpi-label">Ventas Totales</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-value">50,000</div>
+                <div class="kpi-label">Órdenes Totales</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-value">1,000</div>
+                <div class="kpi-label">Clientes</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-value">$7666.62</div>
+                <div class="kpi-label">Ticket Promedio</div>
+            </div>
+        </div>
+
+        <div class="charts">
+            <div class="chart">
+                <h3>Ventas por Categoría</h3>
+                <div id="category-chart" style="height: 400px;"></div>
+            </div>
+            <div class="chart">
+                <h3>Tendencia Mensual</h3>
+                <div id="monthly-chart" style="height: 400px;"></div>
+            </div>
+        </div>
+
+        <script>
+            // Datos para gráficos
+            const categoryData = [{"ProductCategory":"Accessories","SalesAmount":34093519.5960238203},{"ProductCategory":"Bikes","SalesAmount":1760888.0048388683},{"ProductCategory":"Clothing","SalesAmount":5920361.3648839705},{"ProductCategory":"Components","SalesAmount":59837806.9215381071}];
+            const monthlyData = [{"Year":2020.0,"Month":1.0,"SalesAmount":2292118.7789689694,"period":"2020.0-1.0"},{"Year":2020.0,"Month":2.0,"SalesAmount":2119209.9562203083,"period":"2020.0-2.0"},{"Year":2020.0,"Month":3.0,"SalesAmount":2270803.6019884879,"period":"2020.0-3.0"},{"Year":2020.0,"Month":4.0,"SalesAmount":2177340.3051396725,"period":"2020.0-4.0"},{"Year":2020.0,"Month":5.0,"SalesAmount":2312553.1509438916,"period":"2020.0-5.0"},{"Year":2020.0,"Month":6.0,"SalesAmount":1933537.0709514315,"period":"2020.0-6.0"},{"Year":2020.0,"Month":7.0,"SalesAmount":2221085.3618200845,"period":"2020.0-7.0"},{"Year":2020.0,"Month":8.0,"SalesAmount":2553662.6695762421,"period":"2020.0-8.0"},{"Year":2020.0,"Month":9.0,"SalesAmount":2119257.3834097097,"period":"2020.0-9.0"},{"Year":2020.0,"Month":10.0,"SalesAmount":2474791.8244161694,"period":"2020.0-10.0"},{"Year":2020.0,"Month":11.0,"SalesAmount":2000420.0396296438,"period":"2020.0-11.0"},{"Year":2020.0,"Month":12.0,"SalesAmount":2348844.2096675714,"period":"2020.0-12.0"},{"Year":2021.0,"Month":1.0,"SalesAmount":2309888.7501077317,"period":"2021.0-1.0"},{"Year":2021.0,"Month":2.0,"SalesAmount":1989941.0961341541,"period":"2021.0-2.0"},{"Year":2021.0,"Month":3.0,"SalesAmount":2105462.0006744955,"period":"2021.0-3.0"},{"Year":2021.0,"Month":4.0,"SalesAmount":2208843.3962414386,"period":"2021.0-4.0"},{"Year":2021.0,"Month":5.0,"SalesAmount":1934953.4623611444,"period":"2021.0-5.0"},{"Year":2021.0,"Month":6.0,"SalesAmount":2145437.9897584603,"period":"2021.0-6.0"},{"Year":2021.0,"Month":7.0,"SalesAmount":2358555.3891506298,"period":"2021.0-7.0"},{"Year":2021.0,"Month":8.0,"SalesAmount":2278436.3536210582,"period":"2021.0-8.0"},{"Year":2021.0,"Month":9.0,"SalesAmount":2371002.9357009474,"period":"2021.0-9.0"},{"Year":2021.0,"Month":10.0,"SalesAmount":2623972.0899658324,"period":"2021.0-10.0"},{"Year":2021.0,"Month":11.0,"SalesAmount":1857789.4381829286,"period":"2021.0-11.0"},{"Year":2021.0,"Month":12.0,"SalesAmount":2239111.9946499383,"period":"2021.0-12.0"},{"Year":2022.0,"Month":1.0,"SalesAmount":2778529.4393704082,"period":"2022.0-1.0"},{"Year":2022.0,"Month":2.0,"SalesAmount":2115583.6022671382,"period":"2022.0-2.0"},{"Year":2022.0,"Month":3.0,"SalesAmount":2634580.7166636139,"period":"2022.0-3.0"},{"Year":2022.0,"Month":4.0,"SalesAmount":2124552.523325556,"period":"2022.0-4.0"},{"Year":2022.0,"Month":5.0,"SalesAmount":2027252.4153794721,"period":"2022.0-5.0"},{"Year":2022.0,"Month":6.0,"SalesAmount":2318079.532399016,"period":"2022.0-6.0"},{"Year":2022.0,"Month":7.0,"SalesAmount":2387683.1270098067,"period":"2022.0-7.0"},{"Year":2022.0,"Month":8.0,"SalesAmount":2395967.6795671526,"period":"2022.0-8.0"},{"Year":2022.0,"Month":9.0,"SalesAmount":2089523.5837649929,"period":"2022.0-9.0"},{"Year":2022.0,"Month":10.0,"SalesAmount":2119305.3132563541,"period":"2022.0-10.0"},{"Year":2022.0,"Month":11.0,"SalesAmount":2349806.9040033272,"period":"2022.0-11.0"},{"Year":2022.0,"Month":12.0,"SalesAmount":2352535.1484138123,"period":"2022.0-12.0"},{"Year":2023.0,"Month":1.0,"SalesAmount":2537651.3165166304,"period":"2023.0-1.0"},{"Year":2023.0,"Month":2.0,"SalesAmount":1801510.3883754024,"period":"2023.0-2.0"},{"Year":2023.0,"Month":3.0,"SalesAmount":2289334.4817994875,"period":"2023.0-3.0"},{"Year":2023.0,"Month":4.0,"SalesAmount":1914554.3758322555,"period":"2023.0-4.0"},{"Year":2023.0,"Month":5.0,"SalesAmount":2247590.9540836648,"period":"2023.0-5.0"},{"Year":2023.0,"Month":6.0,"SalesAmount":2264170.9485720429,"period":"2023.0-6.0"},{"Year":2023.0,"Month":7.0,"SalesAmount":2587702.7725225626,"period":"2023.0-7.0"},{"Year":2023.0,"Month":8.0,"SalesAmount":2393367.5338082658,"period":"2023.0-8.0"},{"Year":2023.0,"Month":9.0,"SalesAmount":2309041.5754938638,"period":"2023.0-9.0"},{"Year":2023.0,"Month":10.0,"SalesAmount":2355631.2740034359,"period":"2023.0-10.0"},{"Year":2023.0,"Month":11.0,"SalesAmount":2281929.1244768505,"period":"2023.0-11.0"},{"Year":2023.0,"Month":12.0,"SalesAmount":2189600.80376192,"period":"2023.0-12.0"}];
+            const topProductsData = [{"ProductName":"Components Brakes 11","SalesAmount":23916258.9576713033},{"ProductName":"Accessories Bottles 13","SalesAmount":17472437.5623526648},{"ProductName":"Components Bottom Brackets 3","SalesAmount":11266291.3878520448},{"ProductName":"Components Brakes 5","SalesAmount":10840011.9090414196},{"ProductName":"Components Chains 8","SalesAmount":10374017.0279719252},{"ProductName":"Accessories Bottles 12","SalesAmount":8687928.1193572469},{"ProductName":"Accessories Bike Stands 19","SalesAmount":5440008.7939172275},{"ProductName":"Clothing Gloves 24","SalesAmount":4679571.2568074604},{"ProductName":"Accessories Bottles 17","SalesAmount":1447543.47628631},{"ProductName":"Components Handlebars 6","SalesAmount":1247086.3873756363}];
+
+            // Gráfico de categorías
+            const categoryTrace = {
+                x: ['Accessories', 'Bikes', 'Clothing', 'Components'],
+                y: [34093519.59602382, 1760888.0048388683, 5920361.3648839705, 59837806.92153811],
+                type: 'bar',
+                marker: {color: '#0078d4'}
+            };
+
+            Plotly.newPlot('category-chart', [categoryTrace], {
+                title: 'Ventas por Categoría de Producto',
+                xaxis: {title: 'Categoría'},
+                yaxis: {title: 'Ventas ($)'}
+            });
+
+            // Gráfico mensual
+            const monthlyTrace = {
+                x: ['2020.0-1.0', '2020.0-2.0', '2020.0-3.0', '2020.0-4.0', '2020.0-5.0', '2020.0-6.0', '2020.0-7.0', '2020.0-8.0', '2020.0-9.0', '2020.0-10.0', '2020.0-11.0', '2020.0-12.0', '2021.0-1.0', '2021.0-2.0', '2021.0-3.0', '2021.0-4.0', '2021.0-5.0', '2021.0-6.0', '2021.0-7.0', '2021.0-8.0', '2021.0-9.0', '2021.0-10.0', '2021.0-11.0', '2021.0-12.0', '2022.0-1.0', '2022.0-2.0', '2022.0-3.0', '2022.0-4.0', '2022.0-5.0', '2022.0-6.0', '2022.0-7.0', '2022.0-8.0', '2022.0-9.0', '2022.0-10.0', '2022.0-11.0', '2022.0-12.0', '2023.0-1.0', '2023.0-2.0', '2023.0-3.0', '2023.0-4.0', '2023.0-5.0', '2023.0-6.0', '2023.0-7.0', '2023.0-8.0', '2023.0-9.0', '2023.0-10.0', '2023.0-11.0', '2023.0-12.0'],
+                y: [2292118.7789689694, 2119209.9562203083, 2270803.601988488, 2177340.3051396725, 2312553.1509438916, 1933537.0709514315, 2221085.3618200845, 2553662.669576242, 2119257.3834097097, 2474791.8244161694, 2000420.0396296438, 2348844.2096675714, 2309888.7501077317, 1989941.0961341541, 2105462.0006744955, 2208843.3962414386, 1934953.4623611444, 2145437.9897584603, 2358555.3891506298, 2278436.353621058, 2371002.9357009474, 2623972.0899658324, 1857789.4381829286, 2239111.9946499383, 2778529.439370408, 2115583.602267138, 2634580.716663614, 2124552.523325556, 2027252.415379472, 2318079.532399016, 2387683.1270098067, 2395967.6795671526, 2089523.583764993, 2119305.313256354, 2349806.9040033272, 2352535.1484138123, 2537651.3165166304, 1801510.3883754024, 2289334.4817994875, 1914554.3758322555, 2247590.954083665, 2264170.948572043, 2587702.7725225626, 2393367.533808266, 2309041.575493864, 2355631.274003436, 2281929.1244768505, 2189600.80376192],
+                type: 'scatter',
+                mode: 'lines+markers',
+                line: {color: '#16c79a'}
+            };
+
+            Plotly.newPlot('monthly-chart', [monthlyTrace], {
+                title: 'Tendencia de Ventas Mensual',
+                xaxis: {title: 'Período'},
+                yaxis: {title: 'Ventas ($)'}
+            });
+        </script>
+    </body>
+    </html>
+    

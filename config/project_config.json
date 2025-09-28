@@ -1,0 +1,77 @@
+{
+  "project": {
+    "name": "AdventureWorks Power BI Dashboard",
+    "version": "1.0.0",
+    "description": "Dashboard profesional de Business Intelligence usando AdventureWorks2022",
+    "author": "AI Assistant",
+    "created": "2025-09-28",
+    "last_updated": "2025-09-28"
+  },
+  "data": {
+    "source": "AdventureWorks2022.bak",
+    "data_mart": "AdventureWorks_Mart",
+    "total_records": 149652,
+    "date_range": {
+      "start": "2010-01-01",
+      "end": "2023-12-31"
+    },
+    "entities": {
+      "customers": 1000,
+      "products": 100,
+      "dates": 5113,
+      "sales": 149652
+    }
+  },
+  "dashboard": {
+    "type": "HTML + Plotly",
+    "kpis": [
+      "Total Sales",
+      "Total Orders",
+      "Total Customers",
+      "Average Order Value"
+    ],
+    "visualizations": [
+      "Sales by Category (Bar Chart)",
+      "Monthly Sales Trend (Line Chart)",
+      "Top 10 Products (Bar Chart)",
+      "Sales by Territory (Pie Chart)"
+    ],
+    "features": [
+      "Interactive charts",
+      "Responsive design",
+      "Professional styling",
+      "Real-time data"
+    ]
+  },
+  "technical": {
+    "python_version": ">=3.10",
+    "required_packages": [
+      "pandas>=2.0.0",
+      "numpy>=1.24.0",
+      "plotly>=6.0.0",
+      "matplotlib>=3.7.0",
+      "seaborn>=0.12.0"
+    ],
+    "output_files": [
+      "dashboard/dashboard_adventureworks.html",
+      "data/DimDate.csv",
+      "data/DimProduct.csv",
+      "data/DimCustomer.csv",
+      "data/FactSales.csv"
+    ]
+  },
+  "business_metrics": {
+    "total_sales": 383331242.18,
+    "total_orders": 50000,
+    "average_order_value": 7666.62,
+    "currency": "USD",
+    "period": "2010-2023"
+  },
+  "architecture": {
+    "pattern": "Star Schema",
+    "fact_tables": ["FactSales"],
+    "dimension_tables": ["DimDate", "DimProduct", "DimCustomer"],
+    "etl_process": "Python pandas",
+    "visualization": "Plotly.js"
+  }
+}

@@ -1,0 +1,26 @@
+ProductKey,ProductID,ProductName,ProductNumber,ProductCategory,ProductSubcategory,Color,Size,Weight,ListPrice,StandardCost,SellStartDate,SellEndDate,DiscontinuedDate,MakeFlag,FinishedGoodsFlag,SafetyStockLevel,ReorderPoint,DaysToManufacture
+1,1,Components Bottom Brackets 1,COM-0001,Components,Bottom Brackets,Black,XS,2.89,137.39,58.4,2020-01-01,,,False,True,93,14,2
+2,2,Components Chains 2,COM-0002,Components,Chains,Red,XS,43.99,164.94,98.14,2020-01-01,,,False,True,30,29,4
+3,3,Components Bottom Brackets 3,COM-0003,Components,Bottom Brackets,White,M,20.27,156.06,94.28,2020-01-01,,,False,True,15,5,1
+4,4,Accessories Bike Racks 4,ACC-0004,Accessories,Bike Racks,Red,XS,,79.41,61.45,2020-01-01,,,False,True,95,50,3
+5,5,Components Brakes 5,COM-0005,Components,Brakes,Silver,L,43.7,25.59,16.76,2020-01-01,,,False,True,38,21,5
+6,6,Components Handlebars 6,COM-0006,Components,Handlebars,Yellow,M,33.03,147.3,96.94,2020-01-01,,,False,True,58,9,8
+7,7,Clothing Gloves 7,CLO-0007,Clothing,Gloves,Silver,S,,68.4,50.68,2020-01-01,,,False,True,49,49,6
+8,8,Components Chains 8,COM-0008,Components,Chains,Silver,S,16.8,25.25,14.43,2020-01-01,,,False,True,40,46,1
+9,9,Components Handlebars 9,COM-0009,Components,Handlebars,Silver,M,17.56,42.16,19.13,2020-01-01,,,False,True,44,37,9
+10,10,Components Chains 10,COM-0010,Components,Chains,Blue,XL,23.66,88.65,41.49,2020-01-01,,,False,True,87,44,6
+11,11,Components Brakes 11,COM-0011,Components,Brakes,Silver,XL,42.98,92.07,68.51,2020-01-01,,,False,True,50,43,4
+12,12,Accessories Bottles 12,ACC-0012,Accessories,Bottles,Yellow,S,,83.16,49.5,2020-01-01,,,False,True,39,12,1
+13,13,Accessories Bottles 13,ACC-0013,Accessories,Bottles,Green,M,,64.54,27.66,2020-01-01,,,False,True,87,39,7
+14,14,Bikes Touring Bikes 14,BIK-0014,Bikes,Touring Bikes,Black,S,34.67,837.62,469.76,2020-01-01,,,True,True,64,25,0
+15,15,Bikes Mountain Bikes 15,BIK-0015,Bikes,Mountain Bikes,White,M,10.99,1239.14,600.92,2020-01-01,,,True,True,90,6,9
+16,16,Clothing Caps 16,CLO-0016,Clothing,Caps,Yellow,XS,,147.24,64.78,2020-01-01,,,False,True,20,26,5
+17,17,Accessories Bottles 17,ACC-0017,Accessories,Bottles,White,M,,20.27,12.81,2020-01-01,,,False,True,65,18,3
+18,18,Components Chains 18,COM-0018,Components,Chains,White,L,15.28,63.37,39.05,2020-01-01,,,False,True,23,50,3
+19,19,Accessories Bike Stands 19,ACC-0019,Accessories,Bike Stands,White,S,,25.53,18.08,2020-01-01,,,False,True,50,48,10
+20,20,Accessories Bike Stands 20,ACC-0020,Accessories,Bike Stands,Red,L,,88.09,37.23,2020-01-01,,,False,True,32,49,3
+21,21,Components Handlebars 21,COM-0021,Components,Handlebars,Blue,XL,31.84,157.35,71.95,2020-01-01,,,False,True,17,13,8
+22,22,Bikes Mountain Bikes 22,BIK-0022,Bikes,Mountain Bikes,Green,XL,30.92,1916.74,1505.02,2020-01-01,,,True,True,21,19,9
+23,23,Accessories Bottles 23,ACC-0023,Accessories,Bottles,Green,S,,72.26,30.81,2020-01-01,,,False,True,96,20,9
+24,24,Clothing Gloves 24,CLO-0024,Clothing,Gloves,Green,L,,70.1,42.21,2020-01-01,,,False,True,52,14,0
+25,25,Bikes Mountain Bikes 25,BIK-0025,Bikes,Mountain Bikes,Green,M,20.5,841.56,501.37,2020-01-01,,,True,True,66,32,1
